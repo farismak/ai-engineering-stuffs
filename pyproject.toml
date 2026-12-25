@@ -1,0 +1,13 @@
+[project]
+name = "ai-engineering-stuffs"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openai>=2,<3",
+    "python-dotenv>=1,<2",
+    "gradio>=5.47.2,<6",
+    "ipykernel>=6",
+    "jupyterlab>=4,<5",
+    "requests>=2.32,<3",
+    "beautifulsoup4>=4.14,<5",
+]

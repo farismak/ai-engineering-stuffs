@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.gradio/
+.cache/
+.DS_Store
+.idea/
+.vscode/
+*.log
