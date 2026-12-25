@@ -1,35 +1,36 @@
 # AI Engineering Stuffs
 
-Moja radionica za praktične vježbe iz AI engineeringa uz kurs Eda Donnera. Svaki projekat ima svoj folder. Svi koriste isti Python, biblioteke i konfiguraciju modela.
+My Python exercises from Ed Donner’s AI engineering course. Each project has its own folder. Both share a Python environment, dependencies, and model settings.
 
-| Projekat | Šta vježbam | Kako ga pokrećem |
+| Project | What you’ll practice | Run with |
 | --- | --- | --- |
-| [01 · Razgovor tri modela](01_model_conversation/conversation.ipynb) | System prompt, zajednička historija i redoslijed poziva | Jupyter ili VS Code |
-| [02 · AI radionica](02_gradio/app.py) | Gradio, izbor modela, streaming i generisanje brošure | Python iz terminala |
+| [01 · Three-model conversation](01_model_conversation/conversation.ipynb) | System prompts, shared conversation history, and turn-taking | JupyterLab or VS Code |
+| [02 · Gradio app](02_gradio/app.py) | Model selection, streaming responses, and brochure generation | Python from the terminal |
 
-## Brzi početak
+## Quick start
 
-Sve komande pokrećem iz korijena ovog repozitorija, gdje je `pyproject.toml`. Primjeri su za macOS i zsh. Nakon prve instalacije dovoljne su sljedeće komande.
+Run commands from the repository root, the folder containing `pyproject.toml`. These examples use macOS and zsh. If this is your first run, start with [installation](#1-installation).
+
+Both projects default to local models. Start Ollama and [download the models](#3-local-models-with-ollama) before your first request. To use cloud models instead, [configure your API keys](#2-configuration-and-api-keys).
+
+Open the conversation notebook with JupyterLab.
 
 ```bash
-cd ~/StudioProjects/ai-engineering/ai-engineering-stuffs
 uv sync --locked
 uv run jupyter lab 01_model_conversation/conversation.ipynb
 ```
 
-Za drugi projekat otvori novi terminal u istom folderu.
+To run the Gradio app alongside JupyterLab, open another terminal in the same folder.
 
 ```bash
 uv run python 02_gradio/app.py
 ```
 
-Oba primjera počinju lokalno. Prije prvog upita pokreni Ollamu i preuzmi modele iz vodiča ispod ili odaberi cloud modele i upiši ključeve.
+## 1. Installation
 
-## 1. Prva instalacija
+You’ll need Git, uv, Python 3.12, and a browser. For local models, install Ollama as well. If you prefer working in VS Code or Cursor, install the Python and Jupyter extensions.
 
-Potrebni su Git, uv, Python 3.12 i browser. Za rad u editoru možeš koristiti VS Code ili Cursor s ekstenzijama Python i Jupyter. Za lokalni rad instaliraj i Ollamu.
-
-Ako koristiš Homebrew, uv možeš instalirati ovako.
+On macOS with Homebrew, install uv and check that both commands are available.
 
 ```bash
 brew install uv
@@ -37,7 +38,7 @@ uv --version
 git --version
 ```
 
-Ako nemaš Homebrew, prati [upute za instalaciju uv-a](https://docs.astral.sh/uv/getting-started/installation/). Ako već imaš klon, preskoči kloniranje.
+Without Homebrew, follow the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/). If you already cloned the repository, open its root folder and skip the first two commands below.
 
 ```bash
 git clone https://github.com/farismak/ai-engineering-stuffs.git
@@ -48,29 +49,31 @@ uv run python --version
 uv run jupyter lab --version
 ```
 
-- `.python-version` bira Python 3.12. `uv` može instalirati Python za projekat bez mijenjanja sistemskog Pythona.
-- `pyproject.toml` navodi direktne zavisnosti. `uv.lock` bilježi i verzije biblioteka od kojih one zavise. Oba fajla idu u Git.
-- `uv sync --locked` priprema izolovanu `.venv` prema postojećem lock fajlu. `uv run` koristi tu okolinu bez ručne aktivacije.
-- Za novu biblioteku koristi npr. `uv add pandas` tek kad ti zatreba. Za pregled zavisnosti pokreni `uv tree`.
+### How uv manages the environment
 
-| Biblioteka | Uloga |
+- `.python-version` selects Python 3.12. uv can install it without changing your system Python.
+- `pyproject.toml` lists direct dependencies. `uv.lock` records the resolved versions, including the packages those dependencies need. Commit both files.
+- `uv sync --locked` prepares the local `.venv` using the existing lockfile. `uv run` uses that environment without manual activation.
+- Run `uv tree` to inspect dependencies. When an exercise needs another package, add it with a command such as `uv add pandas`.
+
+| Package | Purpose |
 | --- | --- |
-| openai | Jedan Python klijent za kompatibilne Chat Completions API-je |
-| python-dotenv | Čitanje lokalnog .env fajla |
-| jupyterlab, ipykernel | Interfejs za notebook i Python proces koji izvršava ćelije |
-| gradio | Lokalna web aplikacija i postepeno prikazivanje odgovora |
-| requests, beautifulsoup4 | Preuzimanje HTML-a i izdvajanje teksta pomoću bs4 |
+| openai | A Python client for services that support the Chat Completions API |
+| python-dotenv | Loads settings from the local `.env` file |
+| jupyterlab, ipykernel | Provide the notebook interface and the Python process that runs cells |
+| gradio | Builds the local web interface and displays streaming responses |
+| requests, beautifulsoup4 | Download HTML and extract text using `bs4` |
 
-## 2. Konfiguracija i API ključevi
+## 2. Configuration and API keys
 
-Nakon svježeg kloniranja napravi lokalni fajl iz predloška. Opcija `-n` čuva postojeći fajl.
+After cloning, copy the template. The `-n` option preserves an existing `.env` file. The second command should print `.env`, confirming that Git ignores it.
 
 ```bash
 cp -n .env.example .env
 git check-ignore .env
 ```
 
-Otvori `.env` u editoru. Imena ključeva odgovaraju primjerima iz kursa. Vrijednosti upisuj samo u lokalni fajl.
+Open `.env` in your editor. The variable names match the course examples. Fill in only the keys you need.
 
 ```dotenv
 OPENAI_API_KEY=
@@ -78,28 +81,30 @@ ANTHROPIC_API_KEY=
 GOOGLE_API_KEY=
 ```
 
-| Model | Gdje napraviti ključ | Varijabla za naziv modela |
+| Model | Where to get a key | Model setting |
 | --- | --- | --- |
-| GPT | [OpenAI](https://platform.openai.com/api-keys) | OPENAI_MODEL |
-| Claude | [Anthropic](https://console.anthropic.com/) | ANTHROPIC_MODEL |
-| Gemini | [Google AI Studio](https://aistudio.google.com/apikey) | GOOGLE_MODEL |
-| Ollama | Lokalno, bez cloud ključa | OLLAMA_MODEL |
+| GPT | [OpenAI](https://platform.openai.com/api-keys) | `OPENAI_MODEL` |
+| Claude | [Anthropic](https://console.anthropic.com/) | `ANTHROPIC_MODEL` |
+| Gemini | [Google AI Studio](https://aistudio.google.com/apikey) | `GOOGLE_MODEL` |
+| Ollama | Runs locally without a cloud key | `OLLAMA_MODEL` |
 
-Zadrži i redove s nazivima modela iz predloška. Početni nazivi dolaze iz vježbi. Ako tvoj račun nema pristup nekom modelu, zamijeni njegov naziv dostupnim modelom koji podržava Chat Completions. Nakon izmjena ponovo pokreni ćelije ili aplikaciju.
+Keep the model settings from [.env.example](.env.example). If your account cannot access a model from the exercises, choose an available model that supports Chat Completions. After editing the file, rerun the notebook cells or restart the app.
 
-Svaki projekat učitava isti `.env` pomoću `load_dotenv(override=True)`. U notebooku možeš pratiti izbor klijenta za svakog učesnika, a u aplikaciji ga biraš iz menija. Za lokalni model koristi se adresa `http://127.0.0.1:11434/v1` i lokalna oznaka `ollama` umjesto pravog ključa.
+Both projects call `load_dotenv(override=True)`, so values in `.env` take precedence over existing environment variables. The notebook assigns a client to each speaker. The app lets you choose a model from a dropdown. For Ollama, both use the local endpoint `http://localhost:11434/v1` and the placeholder key `ollama`.
 
-**Privatnost i troškovi.** Cloud model prima poslani prompt, uključujući historiju ili tekst stranice. Pozivi mogu trošiti API kredite. Ne dodaj ključeve u kod, predložak, rezultate ćelija ili Git. Prije objave notebooka pregledaj izlaze i po potrebi izaberi Clear All Outputs.
+**Privacy and costs.** Cloud providers receive the prompt, including any conversation history or website text you send. Requests may incur charges. Keep keys out of source code, the template, notebook outputs, and Git. Review notebook outputs before publishing and use **Clear All Outputs** when needed.
 
-## 3. Lokalni modeli preko Ollame
+## 3. Local models with Ollama
 
-Instaliraj [Ollamu](https://ollama.com/download), pokreni aplikaciju i provjeri server.
+Install [Ollama](https://ollama.com/download), open the app, and check that the server responds.
 
 ```bash
 ollama list
 ```
 
-Ako server ne radi, pokreni `ollama serve` u zasebnom terminalu i ostavi ga otvorenog. Ako aplikacija već radi, dovoljan je postojeći server.
+If the server is unavailable, run `ollama serve` in a separate terminal and leave it open. Skip this step if the app is already serving requests.
+
+Download all three models for the local conversation. The Gradio app only needs the model you select. Skip downloads for models already listed by `ollama list`.
 
 ```bash
 ollama pull phi3
@@ -109,50 +114,64 @@ ollama list
 ollama run phi3 "Explain Python in one sentence."
 ```
 
-Za Gradio je dovoljan jedan odabrani model. Za lokalni razgovor preuzmi sva tri. Modeli su zajednički za projekte na računaru, pa ih ne moraš ponovo preuzimati ako ih vidiš u `ollama list`. Prvi odgovor može kasniti dok se model učitava u memoriju. Manji modeli mogu slabije pratiti uloge ili pisati na bosanskom.
+The first response may take longer while Ollama loads the model into memory. Smaller models may struggle to stay in character or write fluent Bosnian.
 
-## 4. Projekat 01 · Razgovor tri modela
+## 4. Project 01 · Three-model conversation
 
-U JupyterLabu otvori notebook preko komande iz brzog početka. U VS Codeu otvori folder repozitorija, zatim notebook i **Select Kernel → Python Environments → .venv/bin/python**. Pokreni ćelije redom sa Shift+Enter ili koristi Run All.
+Open the notebook using the [quick start](#quick-start) command. In VS Code, open the repository folder and the notebook, then choose **Select Kernel → Python Environments → .venv/bin/python**. Run cells in order with **Shift+Enter** or choose **Run All**.
 
-U drugoj Python ćeliji podesi `mode`, `rounds` i `topic`.
+The second code cell controls the conversation.
 
-| mode | Maya | Noah | Priya | Potrebni ključevi |
+```python
+mode = "local"
+rounds = 1
+topic = "Will AI replace software developers?"
+```
+
+| Mode | Maya | Noah | Priya | Required keys |
 | --- | --- | --- | --- | --- |
-| local | Phi3 | Llama 3.2 1B | Gemma 3 270M | Nijedan |
+| local | Phi3 | Llama 3.2 1B | Gemma 3 270M | None |
 | mixed | GPT | Claude | Phi3 | OpenAI, Anthropic |
 | cloud | GPT | Claude | Gemini | OpenAI, Anthropic, Google |
 
-Za primjer s kursa postavi `mode = "cloud"` i `rounds = 3`. To je devet API poziva. Ako imaš samo OpenAI i Anthropic ključeve, izaberi `mixed`. Početni `local` pokreće jednu rundu bez cloud poziva.
+The default runs one round locally. If you have OpenAI and Anthropic keys, try `mixed`. To reproduce the three-round cloud exercise, set `mode = "cloud"` and `rounds = 3`. That makes nine cloud API calls.
 
-Maya preispituje tvrdnje, Noah traži kompromis, a Priya provjerava argumente. Svaki poziv dobija dvije poruke. System opisuje ulogu, a user sadrži historiju spojenu pomoću `join()`. Nakon odgovora `append()` odmah dopunjava listu. Zato Priya već u prvoj rundi vidi oba prethodna odgovora.
+Maya challenges assumptions, Noah looks for a compromise, and Priya examines the evidence. Each call sends two messages. The system message defines the speaker’s role. The user message includes the history combined with `join()`. After each reply, `append()` updates the shared list, so Priya can already see both earlier replies in the first round.
 
-**Vježba.** Nakon jedne runde provjeri `len(conversation)`. Očekivani rezultat je 4 zbog moderatora i tri sagovornika. Ponovno pokretanje posljednje ćelije započinje novi razgovor. Nakon restarta kernela pokreni sve ćelije ispočetka.
+**Exercise.** Check `len(conversation)` after one round. Expect four entries, one from the moderator and three from the speakers. Rerunning the final cell starts a new conversation. After restarting the kernel, run all cells again.
 
-## 5. Projekat 02 · Gradio i streaming
+## 5. Project 02 · Gradio and streaming
 
-Pokreni `uv run python 02_gradio/app.py` i otvori adresu iz terminala, obično [localhost:7860](http://127.0.0.1:7860). Aplikacija sluša samo na lokalnom računaru. Za zaustavljanje koristi Ctrl+C.
+Run `uv run python 02_gradio/app.py` and open the address printed in the terminal, usually [localhost:7860](http://127.0.0.1:7860). The app runs locally. Press **Ctrl+C** to stop it.
 
-1. Odaberi **Pitanje**, unesi „Objasni Python yield u dvije rečenice“, odaberi model i klikni **Pošalji**.
-2. Prebaci na **Brošura**, unesi naziv kompanije i puni URL javne početne stranice. Izaberi model i pošalji upit.
-3. Ponovi isti upit drugim modelom i uporedi brzinu i kvalitet odgovora.
+The interface uses Bosnian labels. Each tab handles a separate task.
 
-Svaki upit je zaseban. Svaka kartica ima svoj `gr.Interface`. Gradio šalje vrijednosti iz liste `inputs` funkciji `fn` istim redom. Kartica Pitanje poziva `stream_model`, a Brošura poziva `stream_brochure`, koja pripremi tekst stranice i pomoću `yield from` proslijedi odgovor iz `stream_model`. Uz `stream=True` stižu dijelovi teksta. Petlja ih spaja u `result`, a `yield result` osvježava isti prikaz odgovora.
+1. **Ask a question.** In the first tab, enter “Explain Python’s yield keyword in two sentences.” Choose a model and click the submit button.
+2. **Generate a brochure.** In the second tab, enter a company name and the full URL of its public homepage. Choose a model and submit. The prompt asks for a short brochure in Bosnian.
+3. **Compare models.** Repeat a request with another model and compare response time and quality.
 
-Za brošuru funkcija `fetch_website_contents` iz [scraper.py](02_gradio/scraper.py) vraća naslov i tekst početne stranice, ukupno do 2.000 znakova. Funkcija `fetch_website_links` izdvaja linkove za dodatne vježbe. Brošura ih ne prati. Stranice koje traže prijavu, blokiraju automatizovane zahtjeve ili učitavaju tekst JavaScriptom mogu dati slab rezultat. Koristi poznate javne URL-ove. Aplikacija je za lokalnu vježbu i nema zaštitu za javni servis koji preuzima proizvoljne URL-ove.
+Each request starts fresh. Each tab has its own `gr.Interface`. Gradio passes the values in `inputs` to `fn` in the same order. The first tab calls `stream_model`. The second calls `stream_brochure`, which prepares the website text and uses `yield from` to forward updates from `stream_model`.
 
-## 6. Ako nešto zapne
+With `stream=True`, the model returns text in chunks. The loop adds each chunk to `result`, and `yield result` refreshes the displayed answer.
 
-| Simptom | Šta provjeriti |
+### What the scraper reads
+
+In [scraper.py](02_gradio/scraper.py), `fetch_website_contents` returns up to 2,000 characters from the homepage title and body combined. The separate `fetch_website_links` function extracts links for future exercises. The brochure generator only reads the homepage.
+
+Sites that require sign-in, block automated requests, or load content through JavaScript may return little usable text. Use trusted public URLs. Keep the app local because it lacks safeguards for accepting arbitrary URLs from public users.
+
+## 6. Troubleshooting
+
+| Symptom | What to check |
 | --- | --- |
-| ModuleNotFoundError | Pokreni `uv sync --locked` iz korijena i izaberi kernel ovog repozitorija. |
-| NameError u notebooku | Pokreni ranije ćelije koje definišu funkcije i varijable. |
-| Ollama ne odgovara | Provjeri `ollama list`, server i tačan naziv modela s oznakom verzije. |
-| 401 ili 403 | Provjeri ključ i dozvole odabranog providera. |
-| 404 | Provjeri naziv cloud modela ili preuzmi lokalni model. |
-| 429 | Provjeri limit zahtjeva, raspoložive kredite i kvotu. |
-| Port je zauzet | Provjeri adresu koju ispiše Gradio ili zaustavi prethodni proces. |
+| `ModuleNotFoundError` | Run `uv sync --locked` from the repository root and select this project’s kernel. |
+| `NameError` in the notebook | Run the earlier cells that define the missing variables or functions. |
+| Ollama does not respond | Check the server, run `ollama list`, and verify the exact model name and tag. |
+| HTTP 401 or 403 | Check the API key and account permissions for the selected provider. |
+| HTTP 404 | Verify the cloud model name or download the missing local model. |
+| HTTP 429 | Check rate limits, remaining credits, and quota. |
+| Port already in use | Open the address Gradio prints or stop the previous process. |
 
-## 7. Dodavanje sljedeće vježbe
+## 7. Adding another exercise
 
-Otvori novi folder, npr. `03_chatbot/`, i dodaj `app.py` ili notebook. Učitaj `.env` kao u prvoj ćeliji projekta 01, dodaj potrebne biblioteke pomoću `uv add` i dopuni tabelu projekata na vrhu. Svaka vježba ostaje u svom folderu, a konfiguracija i okruženje ostaju zajednički.
+Create a folder such as `03_chatbot/` and add an `app.py` file or a notebook. Load `.env` as shown in the first code cell of Project 01, install any new dependencies with `uv add`, and update the project table at the top of this README.
