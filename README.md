@@ -1,17 +1,18 @@
 # AI Engineering Stuffs
 
-My Python exercises from Ed Donner’s AI engineering course. Each project has its own folder. Both share a Python environment, dependencies, and model settings.
+My Python exercises from Ed Donner’s AI engineering course. Each project has its own folder. All projects share a Python environment, dependencies, and model settings.
 
 | Project | What you’ll practice | Run with |
 | --- | --- | --- |
 | [01 · Three-model conversation](01_model_conversation/conversation.ipynb) | System prompts, shared conversation history, and turn-taking | JupyterLab or VS Code |
 | [02 · Gradio app](02_gradio/app.py) | Model selection, streaming responses, and brochure generation | Python from the terminal |
+| [03 · mySmartium support chatbot](03_customer_support/app.py) | Chat history, per-turn instructions, and streaming with Gradio ChatInterface | Python from the terminal |
 
 ## Quick start
 
 Run commands from the repository root, the folder containing `pyproject.toml`. These examples use macOS and zsh. If this is your first run, start with [installation](#1-installation).
 
-Both projects default to local models. Start Ollama and [download the models](#3-local-models-with-ollama) before your first request. To use cloud models instead, [configure your API keys](#2-configuration-and-api-keys).
+All projects default to local models. Start Ollama and [download the models](#3-local-models-with-ollama) before your first request. To use cloud models instead, [configure your API keys](#2-configuration-and-api-keys).
 
 Open the conversation notebook with JupyterLab.
 
@@ -90,7 +91,7 @@ GOOGLE_API_KEY=
 
 Keep the model settings from [.env.example](.env.example). If your account cannot access a model from the exercises, choose an available model that supports Chat Completions. After editing the file, rerun the notebook cells or restart the app.
 
-Both projects call `load_dotenv(override=True)`, so values in `.env` take precedence over existing environment variables. The notebook assigns a client to each speaker. The app lets you choose a model from a dropdown. For Ollama, both use the local endpoint `http://localhost:11434/v1` and the placeholder key `ollama`.
+All projects call `load_dotenv(override=True)`, so values in `.env` take precedence over existing environment variables. The notebook assigns a client to each speaker. The app lets you choose a model from a dropdown. For Ollama, all three use the local endpoint `http://localhost:11434/v1` and the placeholder key `ollama`.
 
 **Privacy and costs.** Cloud providers receive the prompt, including any conversation history or website text you send. Requests may incur charges. Keep keys out of source code, the template, notebook outputs, and Git. Review notebook outputs before publishing and use **Clear All Outputs** when needed.
 
@@ -160,7 +161,27 @@ In [scraper.py](02_gradio/scraper.py), `fetch_website_contents` returns up to 2,
 
 Sites that require sign-in, block automated requests, or load content through JavaScript may return little usable text. Use trusted public URLs. Keep the app local because it lacks safeguards for accepting arbitrary URLs from public users.
 
-## 6. Troubleshooting
+## 6. Project 03 · mySmartium support chatbot
+
+Run the app from the repository root and open the local URL printed in the terminal.
+
+```bash
+uv run python 03_customer_support/app.py
+```
+
+The default is Ollama with `OLLAMA_MODEL` (Phi3). To use GPT, set `use_ollama = False` in [app.py](03_customer_support/app.py), configure `OPENAI_API_KEY` and `OPENAI_MODEL` in `.env`, and restart. Cloud requests include the previous messages.
+
+Try these messages in the same chat.
+
+1. “My name is Maya. I use Android.” Look for the Google Play recommendation.
+2. “Which phone platform did I mention?” The answer depends on the previous exchange.
+3. “How much does it cost?” The assistant should direct you to the store listing without guessing a price.
+
+Gradio passes previous turns as `history` and the new question as `message`. The callback keeps the entire chat history and adds instructions to `relevant_system_message` only when the current message contains a matching keyword. It sends the system message, history, and new question in that order. Each `yield` updates the same reply.
+
+The exercise uses a short description based on the [mySmartium homepage](https://mysmartium.com/). It does not fetch live prices or save a chat database. Clear the chat to start over.
+
+## 7. Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -172,6 +193,6 @@ Sites that require sign-in, block automated requests, or load content through Ja
 | HTTP 429 | Check rate limits, remaining credits, and quota. |
 | Port already in use | Open the address Gradio prints or stop the previous process. |
 
-## 7. Adding another exercise
+## 8. Adding another exercise
 
-Create a folder such as `03_chatbot/` and add an `app.py` file or a notebook. Load `.env` as shown in the first code cell of Project 01, install any new dependencies with `uv add`, and update the project table at the top of this README.
+Create a folder such as `04_tools/` and add an `app.py` file or a notebook. Load `.env` as shown in the first code cell of Project 01, install any new dependencies with `uv add`, and update the project table at the top of this README.
