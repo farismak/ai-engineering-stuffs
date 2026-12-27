@@ -7,12 +7,13 @@ My Python exercises from Ed Donner’s AI engineering course. Each project has i
 | [01 · Three-model conversation](01_model_conversation/conversation.ipynb) | System prompts, shared conversation history, and turn-taking | JupyterLab or VS Code |
 | [02 · Gradio app](02_gradio/app.py) | Model selection, streaming responses, and brochure generation | Python from the terminal |
 | [03 · mySmartium support chatbot](03_customer_support/app.py) | Chat history, per-turn instructions, and streaming with Gradio ChatInterface | Python from the terminal |
+| [04 · FlightAI](04_tool_calling/app.py) | Tool calling, multiple tool requests, and SQLite fare updates | Python from the terminal |
 
 ## Quick start
 
 Run commands from the repository root, the folder containing `pyproject.toml`. These examples use macOS and zsh. If this is your first run, start with [installation](#1-installation).
 
-All projects default to local models. Start Ollama and [download the models](#3-local-models-with-ollama) before your first request. To use cloud models instead, [configure your API keys](#2-configuration-and-api-keys).
+Projects 01–03 default to local models. Project 04 uses OpenAI. Start Ollama and [download the models](#3-local-models-with-ollama) before your first request. To use cloud models instead, [configure your API keys](#2-configuration-and-api-keys).
 
 Open the conversation notebook with JupyterLab.
 
@@ -181,7 +182,26 @@ Gradio passes previous turns as `history` and the new question as `message`. The
 
 The exercise uses a short description based on the [mySmartium homepage](https://mysmartium.com/). It does not fetch live prices or save a chat database. Clear the chat to start over.
 
-## 7. Troubleshooting
+## 7. Project 04 · FlightAI
+
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` in `.env`. Choose a model that supports function calling. Run this command from the repository root and open the local URL printed by Gradio.
+
+```bash
+uv run python 04_tool_calling/app.py
+```
+
+Follow the numbered comments in [app.py](04_tool_calling/app.py) and [tools.py](04_tool_calling/tools.py). Watch the terminal to see which functions the model requests.
+
+1. Ask “How much are return tickets to London and Paris?” Expect $799 and $899 on a fresh database.
+2. Ask “Set the London fare to $950.” The update tool writes to the local SQLite database.
+3. Restart the app and ask “What is the current London fare?” The new price should persist.
+4. Try adding a city with “Set the Sarajevo fare to $320.”
+
+The app creates `04_tool_calling/prices.db` on startup. The database is ignored by Git. Each model request includes both tool descriptions. Python runs the requested functions, attaches each result to its tool call ID, and sends the updated conversation back to the model. A single question can incur several API calls.
+
+Keep this demo local. Anyone with access to the chat can change the sample fares. The demo has no authentication or confirmation step and does not change real airline prices.
+
+## 8. Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -193,6 +213,6 @@ The exercise uses a short description based on the [mySmartium homepage](https:/
 | HTTP 429 | Check rate limits, remaining credits, and quota. |
 | Port already in use | Open the address Gradio prints or stop the previous process. |
 
-## 8. Adding another exercise
+## 9. Adding another exercise
 
-Create a folder such as `04_tools/` and add an `app.py` file or a notebook. Load `.env` as shown in the first code cell of Project 01, install any new dependencies with `uv add`, and update the project table at the top of this README.
+Create a folder such as `05_multimodal/` and add an `app.py` file or a notebook. Load `.env` as shown in the first code cell of Project 01, install any new dependencies with `uv add`, and update the project table at the top of this README.

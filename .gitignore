@@ -11,3 +11,6 @@ __pycache__/
 .idea/
 .vscode/
 *.log
+
+# Local FlightAI practice database
+04_tool_calling/prices.db*
