@@ -12,6 +12,7 @@ dependencies = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
     { name = "openai" },
+    { name = "pillow" },
     { name = "python-dotenv" },
     { name = "requests" },
 ]
@@ -23,6 +24,7 @@ requires-dist = [
     { name = "ipykernel", specifier = ">=6" },
     { name = "jupyterlab", specifier = ">=4,<5" },
     { name = "openai", specifier = ">=2,<3" },
+    { name = "pillow", specifier = ">=11.3,<12" },
     { name = "python-dotenv", specifier = ">=1,<2" },
     { name = "requests", specifier = ">=2.32,<3" },
 ]

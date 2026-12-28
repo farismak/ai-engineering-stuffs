@@ -8,6 +8,7 @@ My Python projects from Ed Donner’s AI engineering course. Each project lives 
 | [02_gradio](02_gradio/) | A Gradio app streams answers and generates brochures from websites. |
 | [03_customer_support](03_customer_support/) | A mySmartium support chatbot answers follow-up questions using chat history. |
 | [04_tool_calling](04_tool_calling/) | FlightAI uses Python tools to look up and update sample ticket prices in SQLite. |
+| [05_multimodal](05_multimodal/) | FlightAI adds optional spoken replies and a destination image for the first fare lookup. |
 
 ## Run a project
 
@@ -27,6 +28,7 @@ uv run jupyter lab 01_model_conversation/conversation.ipynb
 uv run python 02_gradio/app.py
 uv run python 03_customer_support/app.py
 uv run python 04_tool_calling/app.py
+uv run python 05_multimodal/app.py
 ```
 
 For Project 01, select **Run All** in JupyterLab. Press **Ctrl+C** in the terminal to stop the server.
