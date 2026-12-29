@@ -9,6 +9,7 @@ My Python projects from Ed Donner’s AI engineering course. Each project lives 
 | [03_customer_support](03_customer_support/) | A mySmartium support chatbot answers follow-up questions using chat history. |
 | [04_tool_calling](04_tool_calling/) | FlightAI uses Python tools to look up and update sample ticket prices in SQLite. |
 | [05_multimodal](05_multimodal/) | FlightAI adds optional spoken replies and a destination image for the first fare lookup. |
+| [06_svg_drawing](06_svg_drawing/drawing.ipynb) | Compare SVG drawings and response times from GPT and Claude using the same prompt. |
 
 ## Run a project
 
@@ -29,6 +30,7 @@ uv run python 02_gradio/app.py
 uv run python 03_customer_support/app.py
 uv run python 04_tool_calling/app.py
 uv run python 05_multimodal/app.py
+uv run jupyter lab 06_svg_drawing/drawing.ipynb
 ```
 
-For Project 01, select **Run All** in JupyterLab. Press **Ctrl+C** in the terminal to stop the server.
+For Projects 01 and 06, select **Run All** in JupyterLab. Press **Ctrl+C** in the terminal to stop the server.
